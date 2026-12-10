@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Бабушкины рецепты</title>
+  <meta name="description" content="240 рецептов из бабушкиной тетради: выпечка, торты, заготовки и всё остальное.">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Рецепты">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+
+  <div class="app" id="app" data-view="list">
+    <!-- Боковая панель: iPad и Mac -->
+    <aside class="sidebar" aria-label="Разделы">
+      <div class="sidebar-head">
+        <h1 class="brand">Бабушкины рецепты</h1>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Список рецептов -->
+    <section class="pane pane-list" id="main" aria-label="Рецепты">
+      <header class="navbar" id="listNavbar">
+        <div class="navbar-inner">
+          <span class="navbar-title" id="listSmallTitle" aria-hidden="true"></span>
+          <button class="tool-btn" id="randomBtn" type="button" aria-label="Случайный рецепт" title="Случайный рецепт">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="scroller" id="listScroller">
+        <div class="large-title-wrap">
+          <h2 class="large-title" id="listTitle">Бабушкины рецепты</h2>
+          <p class="subtitle" id="listSubtitle"></p>
+        </div>
+        <div class="search-wrap">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="search" type="search" placeholder="Блюдо или продукт" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Поиск по рецептам">
+            <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill"/><path d="m9 9 6 6m0-6-6 6" class="x"/></svg>
+            </button>
+          </label>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Разделы"></div>
+        <div id="listBody" class="list-body"></div>
+      </div>
+    </section>
+
+    <!-- Рецепт -->
+    <section class="pane pane-detail" aria-label="Рецепт">
+      <header class="navbar navbar-detail" id="detailNavbar">
+        <div class="navbar-inner">
+          <button class="back-btn" id="backBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+            <span id="backLabel">Рецепты</span>
+          </button>
+          <span class="navbar-title" id="detailSmallTitle" aria-hidden="true"></span>
+          <div class="navbar-actions">
+            <button class="tool-btn" id="shareBtn" type="button" aria-label="Поделиться" title="Поделиться">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M7 10.5H5.5v10h13v-10H17"/></svg>
+            </button>
+            <button class="tool-btn fav-btn" id="favBtn" type="button" aria-pressed="false" aria-label="Добавить в избранное" title="Избранное">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="scroller" id="detailScroller">
+        <article class="recipe" id="recipe"></article>
+      </div>
+    </section>
+
+    <!-- Таб-бар: телефон -->
+    <nav class="tabbar" aria-label="Навигация">
+      <a class="tab" href="#vse" data-tab="all">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11.5a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2v-15Z"/><path d="M5 18.5a2 2 0 0 1 2-2h11.5M9 7.5h6M9 11h6"/></svg>
+        <span>Рецепты</span>
+      </a>
+      <a class="tab" href="#razdely" data-tab="cats">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span>Разделы</span>
+      </a>
+      <a class="tab" href="#izbrannoe" data-tab="fav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+        <span>Избранное</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Режим готовки -->
+  <div class="cook" id="cook" role="dialog" aria-modal="true" aria-labelledby="cookTitle" hidden>
+    <div class="cook-sheet">
+      <header class="cook-head">
+        <button class="text-btn" id="cookClose" type="button">Готово</button>
+        <span class="cook-title" id="cookTitle"></span>
+        <button class="text-btn" id="cookIngBtn" type="button" aria-expanded="false">Продукты</button>
+      </header>
+      <div class="cook-progress" aria-hidden="true"><span id="cookBar"></span></div>
+      <div class="cook-timer" id="cookTimer" role="timer" aria-live="off" hidden></div>
+      <div class="cook-ing" id="cookIng" hidden></div>
+      <div class="cook-stage" id="cookStage" aria-live="polite"></div>
+      <footer class="cook-foot">
+        <button class="round-btn" id="cookPrev" type="button" aria-label="Предыдущий шаг">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+        </button>
+        <span class="cook-count" id="cookCount"></span>
+        <button class="round-btn primary" id="cookNext" type="button" aria-label="Следующий шаг">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/recipes.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+  <script src="tg.js"></script>
+</body>
+</html>
