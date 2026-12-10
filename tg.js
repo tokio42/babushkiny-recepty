@@ -5,7 +5,7 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   if (!tg || !tg.initData) return;               // открыто не в Telegram
 
-  const BOT = "babushkiny_recepty_bot";          // юзернейм бота для ссылок «Поделиться»
+  const BOT = "babushkiny_retsepty_bot";          // юзернейм бота для ссылок «Поделиться»
   const root = document.documentElement;
   const app = document.getElementById("app");
   const $ = s => document.querySelector(s);
